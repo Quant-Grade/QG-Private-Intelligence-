@@ -1,0 +1,167 @@
+[
+  {
+    "title": "One request",
+    "expected": "Drafts reserved / 1",
+    "input": {
+      "requests": [
+        [
+          "Oak",
+          "D32",
+          [
+            900,
+            200
+          ],
+          1100,
+          true
+        ]
+      ]
+    }
+  },
+  {
+    "title": "Repeated arrival",
+    "expected": "Drafts reserved / 1",
+    "input": {
+      "requests": [
+        [
+          "Oak",
+          "D32",
+          [
+            900,
+            200
+          ],
+          1100,
+          true
+        ],
+        [
+          "Oak",
+          "D32",
+          [
+            900,
+            200
+          ],
+          1100,
+          true
+        ]
+      ]
+    }
+  },
+  {
+    "title": "Changed amount",
+    "expected": "Review needed",
+    "input": {
+      "requests": [
+        [
+          "Oak",
+          "D32",
+          [
+            900,
+            200
+          ],
+          1100,
+          true
+        ],
+        [
+          "Oak",
+          "D32",
+          [
+            1400
+          ],
+          1400,
+          true
+        ]
+      ]
+    }
+  },
+  {
+    "title": "Interrupted write",
+    "expected": "Review needed",
+    "input": {
+      "requests": [
+        [
+          "Oak",
+          "D32",
+          [
+            900,
+            200
+          ],
+          1100,
+          false
+        ],
+        [
+          "Oak",
+          "D32",
+          [
+            900,
+            200
+          ],
+          1100,
+          true
+        ]
+      ]
+    }
+  },
+  {
+    "title": "Other vendor",
+    "expected": "Drafts reserved / 2",
+    "input": {
+      "requests": [
+        [
+          "Oak",
+          "D32",
+          [
+            900,
+            200
+          ],
+          1100,
+          true
+        ],
+        [
+          "Orchard",
+          "D32",
+          [
+            900,
+            200
+          ],
+          1100,
+          true
+        ]
+      ]
+    }
+  },
+  {
+    "title": "Unknown sender",
+    "expected": "Review needed",
+    "input": {
+      "requests": [
+        [
+          "Elm",
+          "D32",
+          [
+            900,
+            200
+          ],
+          1100,
+          true
+        ]
+      ]
+    }
+  },
+  {
+    "title": "Bad sum",
+    "expected": "Review needed",
+    "input": {
+      "requests": [
+        [
+          "Oak",
+          "D32",
+          [
+            900,
+            200
+          ],
+          1300,
+          true
+        ]
+      ]
+    }
+  }
+]
