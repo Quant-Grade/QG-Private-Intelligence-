@@ -2,17 +2,17 @@
 
 [Quant-Grade](https://github.com/Quant-Grade)  /  [Field guide](https://github.com/Quant-Grade/Quant-Grade/blob/main/projects/README.md)  /  Local AI design
 
-I start a local AI pilot by asking the person who owns the process what happens when two people handle the same document. An excellent extraction can still leave the business with two payable drafts.
+What happens when two people submit different versions of the same invoice? The total can match down to the cent while the line items change. I use this case to decide where a local AI workflow needs a human reviewer.
 
 [**Download the offline demo**](https://raw.githubusercontent.com/Quant-Grade/QG-Private-Intelligence-/main/demo.html) · [Project ZIP](https://github.com/Quant-Grade/QG-Private-Intelligence-/archive/refs/heads/main.zip) · [Engineering notes](https://github.com/Quant-Grade/Quant-Grade/blob/main/projects/local-ai.md)
 
-## Two workers, one invoice
+## A revision that looks like a duplicate
 
-The workflow gives the reviewer a concrete decision. Reuse the existing draft, stop on changed evidence or investigate an interrupted write. Keeping data local still leaves the designer responsible for recovery and human review.
+Use the same vendor and invoice ID twice. Change the lines from 3 + 7 cents to 4 + 6. Both add up to 10. This exercise calls the second arrival a duplicate because it retains the total and status under that identity.
 
-![Document → Identity → Reservation → Review. Same invoice ID. Amount changed. Hold for review.](docs/decision.svg)
+![Two invoices have different line items and the same ten-cent total. The second is labeled Duplicate.](docs/decision.svg)
 
-**Pilot design and synthetic workflow study · no client data.** The SQLite exercise runs one arrival at a time. It tests a reservation rule without real documents, an AI service or concurrent writers.
+**One limit worth testing.** The SQLite demo processes synthetic arrivals sequentially. It checks arithmetic and reserves a draft. It cannot detect every revision, simulate concurrent writers or authorize a payment. No client records or model services are involved.
 
 A customer-owned workflow begins with a task a person already performs. For an invoice, the useful output is a reconciled draft or a specific exception the reviewer can resolve. I count the time spent checking, fixing and falling back to the original process. Ignoring that time makes even a poor prototype look fast.
 
@@ -37,7 +37,7 @@ The owner needs to reproduce the baseline, inspect the exceptions, stop processi
 
 ## Interrupt a reservation
 
-Save [demo.html](demo.html) with **Download raw file** and open it locally. The browser compares 7 synthetic scenarios evaluated by the [Python model](demo.py). Use **Inspect the sample input** to see the values behind each decision.
+Save [demo.html](demo.html) with **Download raw file** and open it locally. Choose **Inspect the sample input** to compare the saved cases with the [Python exercise](demo.py).
 
 ![One request — Drafts reserved / 1](art/first.svg)
 
@@ -57,7 +57,11 @@ Start with the ordinary case. Send the same invoice twice, change its total, the
 
 The exercise uses an in-memory SQLite database and fictional invoice amounts in cents. It simulates sequential arrivals at one unique constraint. It neither connects to accounting software nor issues payments.
 
-**Look closer.** Try two documents with the same identifier and total but different line items. A check limited to identity and amount cannot distinguish them. A pilot needs an agreed rule for revisions before real documents enter it.
+Reproduce the figure in a custom file with the following two sequential arrivals. The final flag records a confirmed write.
+
+```json
+{"requests":[["Oak","A",[3,7],10,true],["Oak","A",[4,6],10,true]]}
+```
 
 ### Run locally
 
